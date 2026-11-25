@@ -240,6 +240,7 @@ AEGIS-Encryption-And-Decryption/
 ├── pyproject.toml
 ├── README.md
 ├── LICENSE
+├── NOTICE
 ├── SECURITY.md
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
@@ -265,7 +266,7 @@ Please do not open a public issue for a vulnerability. Use GitHub's **private vu
 
 AEGIS is licensed under the **GNU Affero General Public License v3.0 or later** (AGPL-3.0-or-later). In short: if you modify AEGIS and let others use it — over a network or by distributing it — you must offer them the corresponding source code under the same license. See [LICENSE](LICENSE) for the binding text.
 
-Copyright 2026 Rezkymaulanaidh.
+Copyright 2026 Rezkymaulanaidh. See [NOTICE](NOTICE) for third-party components.
 
 ---
 

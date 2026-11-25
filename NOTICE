@@ -1,0 +1,23 @@
+AEGIS — Encryption And Decryption
+Copyright (C) 2026 Rezkymaulanaidh
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option) any
+later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+The full license text is in the LICENSE file. If it is missing, see
+<https://www.gnu.org/licenses/>.
+
+--------------------------------------------------------------------------------
+
+Third-party components, installed separately and governed by their own licenses:
+
+  pyca/cryptography   Apache-2.0 OR BSD-3-Clause
+  argon2-cffi         MIT
+
+AEGIS imports these libraries but does not vendor or redistribute their code.
