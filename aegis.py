@@ -35,6 +35,48 @@ if sys.version_info < (3, 11):
 # intentionally independent from this value and must never be renamed.
 __version__ = "1.0.0"
 
+
+def _configure_console(streams=None) -> bool:
+    """Make legacy terminals render the Unicode/ANSI UI instead of crashing.
+
+    Windows consoles default to legacy code pages (cp1252, cp850) that cannot
+    encode glyphs such as "✓" or "═", so printing the banner raised
+    UnicodeEncodeError before any output appeared. Switch the Windows console
+    to UTF-8 plus ANSI escape processing where possible, and always degrade to
+    replacement characters instead of raising. Returns True when the streams
+    were switched to UTF-8.
+    """
+    targets = [sys.stdout, sys.stderr] if streams is None else list(streams)
+    utf8 = os.name != "nt"
+    if os.name == "nt":
+        try:
+            import ctypes
+
+            kernel32 = ctypes.windll.kernel32
+            if kernel32.SetConsoleOutputCP(65001) and kernel32.SetConsoleCP(65001):
+                utf8 = True
+            handle = kernel32.GetStdHandle(-11)  # STD_OUTPUT_HANDLE
+            mode = ctypes.c_uint32()
+            if handle and kernel32.GetConsoleMode(handle, ctypes.byref(mode)):
+                kernel32.SetConsoleMode(handle, mode.value | 0x0004)  # ENABLE_VT
+        except Exception:
+            pass
+    for stream in targets:
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is None:
+            continue
+        try:
+            if utf8:
+                reconfigure(encoding="utf-8", errors="replace")
+            else:
+                reconfigure(errors="replace")
+        except Exception:
+            pass
+    return utf8
+
+
+_configure_console()
+
 # ─── CRYPTOGRAPHY LIBRARY ─────────────────────────────────────────
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM, ChaCha20Poly1305
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes

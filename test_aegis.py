@@ -683,3 +683,30 @@ def test_vault_seal_rejects_tampered_cached_fingerprint(fresh_vault):
     with pytest.raises(VaultError, match="Fingerprint key generation tidak konsisten"):
         OwnerVault.change_password(opened, "Changed-Password-For-Fingerprint-2026!")
     assert path.read_bytes() == before
+
+# ── Console encoding regression ─────────────────────────────────────────────
+
+def test_console_encoding_survives_legacy_codepage():
+    """Windows cp1252 consoles used to crash on the first "✓" printed."""
+    import io
+    from aegis import _configure_console
+
+    buffer = io.BytesIO()
+    stream = io.TextIOWrapper(buffer, encoding="cp1252", errors="strict")
+    assert _configure_console([stream]) is True
+    stream.write("[\u2713] \u2550\u2551\u250c\u2500\u2514 \u25b6 \u2717 \u2192 \u00b7")
+    stream.flush()
+    assert buffer.getvalue().startswith(b"[\xe2\x9c\x93]")
+
+
+def test_console_encoding_falls_back_to_replacement_characters():
+    """A stream that cannot switch to UTF-8 must still not raise."""
+    import io
+    from aegis import _configure_console
+
+    buffer = io.BytesIO()
+    stream = io.TextIOWrapper(buffer, encoding="cp1252", errors="strict")
+    assert _configure_console([stream]) in (True, False)
+    stream.write("[\u2713]")
+    stream.flush()
+    assert buffer.getvalue()

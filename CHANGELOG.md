@@ -38,6 +38,13 @@ repository replaces the earlier private build.
 - All readers are bounded, so malformed input cannot force unbounded allocation.
 - The audit log records metadata only, never secrets, and rotates as it grows.
 - A single-instance lock prevents concurrent runs from corrupting vault state.
+
+### Fixed
+
+- The interface no longer crashes on Windows consoles using legacy code pages
+  (cp1252, cp850), where printing the banner raised `UnicodeEncodeError` before
+  any output appeared. The console is switched to UTF-8 with ANSI escape support
+  when available, and otherwise degrades to replacement characters.
 - Retry with backoff on transient failures.
 - Strict JSON parsing, with no permissive fallbacks.
 
