@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest a capability or an improvement
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        AEGIS is deliberately small: one Python file, no network access, no
+        telemetry, no new dependencies without a strong reason. Requests that
+        respect those constraints are much easier to accept.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that is currently hard or impossible?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How would you like it to work? Mention the menu option or CLI flag you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other tools or workarounds, and why they are not enough.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints check
+      options:
+        - label: This does not require network access or a new third-party dependency.
+        - label: This does not weaken existing cryptographic parameters.
+        - label: I understand this is a hobby project maintained in spare time.

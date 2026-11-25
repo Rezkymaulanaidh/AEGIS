@@ -1,0 +1,101 @@
+name: Bug report
+description: Something is broken, crashed, or produced wrong output
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this.
+
+        **Do not report security vulnerabilities here.** Use the private
+        reporting channel described in [SECURITY.md](../blob/main/SECURITY.md).
+
+        **Never paste real vault files, private keys, passphrases, or plaintext
+        you actually care about.** Reproduce with throwaway data only.
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight
+      options:
+        - label: I searched existing issues and did not find a duplicate.
+          required: true
+        - label: This is not a security vulnerability.
+          required: true
+        - label: I removed all real secrets from logs and attachments.
+          required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: Describe the actual behaviour, including the exact error message.
+      placeholder: "When I encrypt a 5 MB file, the program exits with ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps. Mention which main-menu option you used.
+      placeholder: |
+        1. Run `python aegis.py`
+        2. Choose 4 (Encrypt File)
+        3. ...
+    validations:
+      required: true
+
+  - type: input
+    id: aegis-version
+    attributes:
+      label: AEGIS version
+      description: Output of `aegis --version` or `python aegis.py --version`
+      placeholder: "AEGIS 1.0.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install
+    attributes:
+      label: How did you install it
+      options:
+        - Standalone binary from Releases
+        - pipx
+        - venv from source
+        - Other / not sure
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Linux Mint 22 / Windows 11 / macOS 15"
+    validations:
+      required: true
+
+  - type: input
+    id: python
+    attributes:
+      label: Python and library versions
+      description: Output of `python --version` and `pip show cryptography argon2-cffi | grep -E 'Name|Version'`
+      placeholder: "Python 3.12.3, cryptography 46.0.4, argon2-cffi 25.1.0"
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Paste the traceback or terminal output. Redact paths and secrets.
+      render: shell
+    validations:
+      required: false
