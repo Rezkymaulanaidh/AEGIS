@@ -1,17 +1,17 @@
 AEGIS — Encryption And Decryption
 Copyright (C) 2026 Rezkymaulanaidh
 
-This program is free software: you can redistribute it and/or modify it under
-the terms of the GNU Affero General Public License as published by the Free
-Software Foundation, either version 3 of the License, or (at your option) any
-later version.
+This program is released under the MIT License. Permission is granted, free of
+charge, to use, copy, modify, merge, publish, distribute, sublicense, and/or
+sell copies of the software, provided the copyright notice and this permission
+notice are included in all copies or substantial portions of the software.
 
 This program is distributed in the hope that it will be useful, but WITHOUT ANY
 WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
-PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+PARTICULAR PURPOSE.
 
 The full license text is in the LICENSE file. If it is missing, see
-<https://www.gnu.org/licenses/>.
+<https://opensource.org/license/mit>.
 
 --------------------------------------------------------------------------------
 
