@@ -2,7 +2,7 @@
 
 **Encryption And Decryption** — a single-file, fully offline terminal cryptography app for Python 3.11+.
 
-[![CI](https://github.com/Rezkymaulanaidh/AEGIS-Encryption-And-Decryption/actions/workflows/ci.yml/badge.svg)](https://github.com/Rezkymaulanaidh/AEGIS-Encryption-And-Decryption/actions/workflows/ci.yml)
+[![CI](https://github.com/Rezkymaulanaidh/AEGIS/actions/workflows/ci.yml/badge.svg)](https://github.com/Rezkymaulanaidh/AEGIS/actions/workflows/ci.yml)
 [![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey.svg)](#installation)
@@ -91,7 +91,7 @@ Pick one. Do not mix them in the same environment.
 
 ### a) Binary from Releases (no Python required)
 
-Download the file for your platform from [Releases](https://github.com/Rezkymaulanaidh/AEGIS-Encryption-And-Decryption/releases), then verify it before running anything:
+Download the file for your platform from [Releases](https://github.com/Rezkymaulanaidh/AEGIS/releases), then verify it before running anything:
 
 | Platform | Asset |
 |---|---|
@@ -117,15 +117,15 @@ The binaries are **unsigned**. Windows SmartScreen will likely warn on first lau
 ### b) With pipx (isolated, from Git)
 
 ```bash
-pipx install git+https://github.com/Rezkymaulanaidh/AEGIS-Encryption-And-Decryption
+pipx install git+https://github.com/Rezkymaulanaidh/AEGIS
 aegis
 ```
 
 ### c) From source
 
 ```bash
-git clone https://github.com/Rezkymaulanaidh/AEGIS-Encryption-And-Decryption.git
-cd AEGIS-Encryption-And-Decryption
+git clone https://github.com/Rezkymaulanaidh/AEGIS.git
+cd AEGIS
 
 python3 -m venv .venv
 source .venv/bin/activate           # Windows: .venv\Scripts\Activate.ps1
@@ -232,9 +232,9 @@ CI runs on Linux, macOS, and Windows across Python 3.11, 3.12, and 3.13. CI cove
 ## Project layout
 
 ```
-AEGIS-Encryption-And-Decryption/
+AEGIS/
 ├── aegis.py                        # the entire application (~3300 lines)
-├── test_aegis.py                   # 38 pytest tests
+├── test_aegis.py                   # 40 pytest tests
 ├── requirements.txt
 ├── requirements-dev.txt
 ├── pyproject.toml

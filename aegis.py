@@ -33,7 +33,7 @@ if sys.version_info < (3, 11):
 
 # Product version. File-format versions (V2/V3 magic bytes, suite strings) are
 # intentionally independent from this value and must never be renamed.
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 
 
 def _configure_console(streams=None) -> bool:
@@ -454,7 +454,9 @@ class KeyDerivationEngine:
 
         if show_progress:
             t1 = time.perf_counter()
-            ok(f"PBKDF2 done  → {t1-t0:.2f}s  [{stage1[:8].hex()}...]")
+            # Timings only: derived bytes must never reach the terminal, a
+            # screenshot, or a screen recording.
+            ok(f"PBKDF2 done  → {t1-t0:.2f}s")
             step(2, f"Scrypt  (N={KeyDerivationEngine.SCRYPT_N}, r={KeyDerivationEngine.SCRYPT_R}, p={KeyDerivationEngine.SCRYPT_P})...")
             t0 = time.perf_counter()
 
@@ -469,14 +471,14 @@ class KeyDerivationEngine:
 
         if show_progress:
             t1 = time.perf_counter()
-            ok(f"Scrypt done  → {t1-t0:.2f}s  [{stage2[:8].hex()}...]")
+            ok(f"Scrypt done  → {t1-t0:.2f}s")
             step(3, "HKDF-SHA512  key expansion...")
 
         combined = hashlib.blake2b(stage1 + stage2, digest_size=64,
                                    key=salt[:32]).digest()
 
         if show_progress:
-            ok(f"Master key   → [{combined[:8].hex()}...]")
+            ok("Master key derived (value intentionally not displayed)")
 
         return combined
 
@@ -3205,7 +3207,9 @@ Jalankan test suite: python -m pytest -q test_aegis.py
             choice = prompt("Select option", "0")
             try:
                 if choice == "0":
+                    self._audit_event("owner_vault_closed")
                     self.vault = None
+                    self.vault_path = None
                     print("\n  AEGIS closed. Stay secure.\n")
                     return
                 elif choice == "1": self.key_management()

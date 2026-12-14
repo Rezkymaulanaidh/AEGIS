@@ -5,6 +5,30 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - 2026-12-14
+
+Maintenance release after a post-publication review. No file-format changes; every
+vault, envelope, and signature written by 1.0.0 still opens and verifies.
+
+### Security
+
+- The legacy KDF progress output no longer prints fragments of the derived
+  intermediate stages or the master key. Only timings are shown, so key material
+  cannot end up in a screenshot, terminal scrollback, or screen recording.
+- Exiting from the main menu now clears the in-memory vault reference and records
+  `owner_vault_closed` in the audit log, matching the explicit "Lock Owner Vault"
+  action.
+
+### Changed
+
+- The repository was renamed from `AEGIS-Encryption-And-Decryption` to **AEGIS**.
+  Documentation, package metadata, clone instructions, the project layout, and the
+  issue-template links were updated to the new URL.
+
+### Fixed
+
+- The README project layout advertised 38 tests; the suite contains 40.
+
 ## [1.0.0] - 2026-11-25
 
 First public release. The engine was developed internally as "AEGIS V3.0"; this
@@ -74,4 +98,5 @@ repository replaces the earlier private build.
 
 ## Links
 
-[1.0.0]: https://github.com/Rezkymaulanaidh/AEGIS-Encryption-And-Decryption/releases/tag/v1.0.0
+[1.0.1]: https://github.com/Rezkymaulanaidh/AEGIS/compare/v1.0.0...v1.0.1
+[1.0.0]: https://github.com/Rezkymaulanaidh/AEGIS/releases/tag/v1.0.0

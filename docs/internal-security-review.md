@@ -170,3 +170,61 @@ secrets.
 **The reviewed build is suitable for further testing and limited use after a
 verified backup.** A 38/38 test result proves that the available scenarios pass.
 It does not prove the software is free of defects or vulnerabilities.
+
+## Follow-up review — 14 December 2026
+
+Scope: full read of `aegis.py` (3.3k lines) and `test_aegis.py`, plus the published
+1.0.0 tree after the repository was renamed to `AEGIS`. This is still a
+self-review on one Linux machine, not an independent audit.
+
+Tooling on Python 3.12.3 with `cryptography` and `argon2-cffi` from
+`requirements.txt`:
+
+| Check | Result |
+|---|---:|
+| `pytest` | **40/40 PASS** (about 3–4 minutes) |
+| `python aegis.py --self-test` | **PASS** |
+| `ruff check --select F,E9` | **PASS**, no findings |
+| `bandit -q -ll -r aegis.py` | **PASS**, no findings at medium severity or above |
+
+What was re-verified by reading the code:
+
+- Nonces are a random 4-byte prefix plus an 8-byte chunk counter under a fresh
+  per-envelope 256-bit DEK, so a nonce is never reused under the same key.
+- Every chunk is bound to the header hash, its index, and its plaintext length
+  through AEAD associated data; a reordered, duplicated, or truncated stream fails.
+- The detached signature over the whole signed region is verified before the RSA
+  private key unwraps the DEK, and all payload chunks are authenticated into a
+  private spool before any plaintext is published.
+- Vault metadata is authenticated as AEAD associated data, KDF parameters are
+  pinned to the compiled constants, and generation IDs and key fingerprints are
+  re-derived from the actual key material on both seal and open.
+- Output files are staged in private same-directory temporary files, published
+  atomically, and created with mode `0600`; symlinked targets are rejected.
+- Startup-gate state and audit log are opened with `O_NOFOLLOW`, the state file is
+  size-bounded and strictly parsed, and every authentication decision uses
+  `hmac.compare_digest`.
+
+Changes made in this review (released as 1.0.1):
+
+- `KeyDerivationEngine.derive_master_key` printed the first eight bytes of the
+  PBKDF2 output, the scrypt output, and the combined master key. Progress output
+  is now timings only.
+- Exiting from the main menu cleared the vault reference without an audit event.
+  It now records `owner_vault_closed`, the same as the explicit lock action.
+
+Residual findings, unchanged in severity:
+
+- **Low — plaintext spill to the system temp directory.** `decrypt_stream` spools
+  authenticated plaintext to a `SpooledTemporaryFile` once it exceeds 8 MiB. The
+  file is created by `tempfile` with mode `0600` in the OS temporary directory,
+  so it is readable by the same user and by root while decryption runs. Set
+  `TMPDIR` to a private directory if that matters for your threat model.
+- **Low — local denial of service.** Ten failed startup phrases force the
+  Owner-Vault recovery flow. Any local user of the same account can trigger it;
+  confidentiality is unaffected.
+- **Low — legacy v1 decrypt is in-memory.** Files above 512 MiB are rejected
+  rather than streamed.
+
+None of these change the verdict above.
+

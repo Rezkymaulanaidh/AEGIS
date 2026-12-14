@@ -22,8 +22,8 @@ anything touching cryptography.
 ## Development setup
 
 ```
-git clone https://github.com/Rezkymaulanaidh/AEGIS-Encryption-And-Decryption.git
-cd AEGIS-Encryption-And-Decryption
+git clone https://github.com/Rezkymaulanaidh/AEGIS.git
+cd AEGIS
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt

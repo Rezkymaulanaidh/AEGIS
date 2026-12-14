@@ -32,9 +32,9 @@ dynamic = ["version"]
 dev = ["pytest>=9.0.0,<10"]
 
 [project.urls]
-Homepage = "https://github.com/Rezkymaulanaidh/AEGIS-Encryption-And-Decryption"
-Issues = "https://github.com/Rezkymaulanaidh/AEGIS-Encryption-And-Decryption/issues"
-Changelog = "https://github.com/Rezkymaulanaidh/AEGIS-Encryption-And-Decryption/blob/main/CHANGELOG.md"
+Homepage = "https://github.com/Rezkymaulanaidh/AEGIS"
+Issues = "https://github.com/Rezkymaulanaidh/AEGIS/issues"
+Changelog = "https://github.com/Rezkymaulanaidh/AEGIS/blob/main/CHANGELOG.md"
 
 [project.scripts]
 aegis = "aegis:main"
