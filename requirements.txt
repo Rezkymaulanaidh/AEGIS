@@ -1,2 +1,2 @@
-cryptography>=46.0.4,<51
+cryptography>=46.0.4,<52
 argon2-cffi>=25.1.0,<26
