@@ -75,6 +75,6 @@ Keep the subject near 72 characters and put the reasoning in the body.
 
 ## License
 
-AEGIS is licensed under AGPL-3.0-or-later. By submitting a pull request you
+AEGIS is licensed under the MIT License. By submitting a pull request you
 confirm that you wrote the code, or that it is under a compatible license, and
-you agree to license your contribution under AGPL-3.0-or-later.
+you agree to license your contribution under the MIT License.

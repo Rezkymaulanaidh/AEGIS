@@ -33,7 +33,7 @@ if sys.version_info < (3, 11):
 
 # Product version. File-format versions (V2/V3 magic bytes, suite strings) are
 # intentionally independent from this value and must never be renamed.
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 
 def _configure_console(streams=None) -> bool:

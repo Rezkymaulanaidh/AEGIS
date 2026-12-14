@@ -3,7 +3,7 @@
 **Encryption And Decryption** — a single-file, fully offline terminal cryptography app for Python 3.11+.
 
 [![CI](https://github.com/Rezkymaulanaidh/AEGIS/actions/workflows/ci.yml/badge.svg)](https://github.com/Rezkymaulanaidh/AEGIS/actions/workflows/ci.yml)
-[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-lightgrey.svg)](#installation)
 
@@ -264,7 +264,7 @@ Please do not open a public issue for a vulnerability. Use GitHub's **private vu
 
 ## License
 
-AEGIS is licensed under the **GNU Affero General Public License v3.0 or later** (AGPL-3.0-or-later). In short: if you modify AEGIS and let others use it — over a network or by distributing it — you must offer them the corresponding source code under the same license. See [LICENSE](LICENSE) for the binding text.
+AEGIS is released under the **MIT License**. You may use, modify, and distribute it, including commercially, as long as the copyright notice and the permission notice stay with it. See [LICENSE](LICENSE) for the binding text.
 
 Copyright 2026 Rezkymaulanaidh. See [NOTICE](NOTICE) for third-party components.
 
